@@ -1,5 +1,5 @@
 {
-  "lastRefresh": "2026-11-30T02:27:54.190Z",
+  "lastRefresh": "2026-11-30T12:56:45.677Z",
   "sections": [
     {
       "id": "nvidia-gpu",
@@ -18,7 +18,7 @@
           "isRequired": false,
           "duration": "15m 34s",
           "lastFailure": "11/23/2026",
-          "lastSuccess": "1h ago",
+          "lastSuccess": "12h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -162,14 +162,14 @@
           "name": "NVIDIA CC GPU + AMD SNP on H100",
           "jobName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-tests-on-amd64",
           "fullName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-tests-on-amd64",
-          "status": "not_run",
+          "status": "failed",
           "categories": [
             "tee",
             "nvidia"
           ],
           "isRequired": false,
-          "duration": "N/A",
-          "lastFailure": "Never",
+          "duration": "66m 16s",
+          "lastFailure": "11h ago",
           "lastSuccess": "Yesterday",
           "weatherHistory": [
             {
@@ -255,21 +255,110 @@
             },
             {
               "date": "2026-11-30T00:00:00.000Z",
-              "status": "none",
+              "status": "failed",
               "runId": "46327718945",
               "jobId": "141554048981",
-              "duration": "N/A",
-              "failureStep": null,
-              "failureDetails": null
+              "duration": "66m 16s",
+              "failureStep": "k8s-nvidia-vllm.bats, k8s-nvidia-nim.bats",
+              "failureDetails": {
+                "failures": [
+                  {
+                    "number": 1,
+                    "name": "setup_file failed",
+                    "comment": "",
+                    "file": "k8s-nvidia-vllm.bats"
+                  },
+                  {
+                    "number": 1,
+                    "name": "setup_file failed",
+                    "comment": "",
+                    "file": "k8s-nvidia-nim.bats"
+                  },
+                  {
+                    "number": 1,
+                    "name": "setup_file failed",
+                    "comment": "",
+                    "file": "##[group]k8s-nvidia-nim.bats"
+                  },
+                  {
+                    "number": 1,
+                    "name": "setup_file failed",
+                    "comment": "",
+                    "file": "##[group]k8s-nvidia-vllm.bats"
+                  }
+                ],
+                "stats": {
+                  "total": 44,
+                  "passed": 40,
+                  "failed": 4,
+                  "skipped": 0
+                },
+                "batsFiles": [
+                  "k8s-nvidia-vllm.bats",
+                  "k8s-nvidia-nim.bats"
+                ]
+              }
             }
           ],
-          "failureCount": 0,
-          "failedTestsInWeather": [],
+          "failureCount": 1,
+          "failedTestsInWeather": [
+            {
+              "name": "setup_file failed",
+              "count": 1,
+              "dates": [
+                "2026-11-30"
+              ],
+              "files": [
+                "k8s-nvidia-vllm.bats"
+              ]
+            }
+          ],
           "retried": 0,
           "setupRetry": false,
           "runId": "46327718945",
           "jobId": "141554048981",
-          "error": null,
+          "error": {
+            "step": "k8s-nvidia-vllm.bats, k8s-nvidia-nim.bats, ##[group]k8s-nvidia-nim.bats, ##[group]k8s-nvidia-vllm.bats",
+            "batsFiles": [
+              "k8s-nvidia-vllm.bats",
+              "k8s-nvidia-nim.bats",
+              "##[group]k8s-nvidia-nim.bats",
+              "##[group]k8s-nvidia-vllm.bats"
+            ],
+            "testResults": {
+              "total": 44,
+              "passed": 40,
+              "failed": 4,
+              "skipped": 0
+            },
+            "failures": [
+              {
+                "number": 1,
+                "name": "setup_file failed",
+                "comment": "",
+                "file": "k8s-nvidia-vllm.bats"
+              },
+              {
+                "number": 1,
+                "name": "setup_file failed",
+                "comment": "",
+                "file": "k8s-nvidia-nim.bats"
+              },
+              {
+                "number": 1,
+                "name": "setup_file failed",
+                "comment": "",
+                "file": "##[group]k8s-nvidia-nim.bats"
+              },
+              {
+                "number": 1,
+                "name": "setup_file failed",
+                "comment": "",
+                "file": "##[group]k8s-nvidia-vllm.bats"
+              }
+            ],
+            "output": "not ok 1 - setup_file failed\nnot ok 1 - setup_file failed\nnot ok 1 - setup_file failed\nnot ok 1 - setup_file failed"
+          },
           "maintainers": [
             "@fidencio"
           ]
@@ -294,7 +383,7 @@
           "isRequired": true,
           "duration": "53m 35s",
           "lastFailure": "Never",
-          "lastSuccess": "2h ago",
+          "lastSuccess": "12h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -412,7 +501,7 @@
           "isRequired": true,
           "duration": "73m 39s",
           "lastFailure": "Never",
-          "lastSuccess": "2h ago",
+          "lastSuccess": "12h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -530,7 +619,7 @@
           "isRequired": true,
           "duration": "65m 51s",
           "lastFailure": "Never",
-          "lastSuccess": "2h ago",
+          "lastSuccess": "12h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -640,14 +729,14 @@
           "name": "Intel TDX with nydus snapshotter",
           "jobName": "kata-containers-ci-on-push / run-kata-coco-tests / run-k8s-tests-on-tee (tdx, qemu-tdx)",
           "fullName": "kata-containers-ci-on-push / run-kata-coco-tests / run-k8s-tests-on-tee (tdx, qemu-tdx)",
-          "status": "not_run",
+          "status": "passed",
           "categories": [
             "tee"
           ],
           "isRequired": false,
-          "duration": "N/A",
+          "duration": "77m 42s",
           "lastFailure": "Never",
-          "lastSuccess": "Yesterday",
+          "lastSuccess": "10h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -732,10 +821,10 @@
             },
             {
               "date": "2026-11-30T00:00:00.000Z",
-              "status": "none",
+              "status": "passed",
               "runId": "46327718945",
               "jobId": "141554049594",
-              "duration": "N/A",
+              "duration": "77m 42s",
               "failureStep": null,
               "failureDetails": null
             }
@@ -763,7 +852,7 @@
           "isRequired": false,
           "duration": "93m 9s",
           "lastFailure": "Never",
-          "lastSuccess": "2h ago",
+          "lastSuccess": "12h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -880,7 +969,7 @@
           "isRequired": false,
           "duration": "36m 45s",
           "lastFailure": "Never",
-          "lastSuccess": "1h ago",
+          "lastSuccess": "12h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -989,14 +1078,14 @@
           "name": "NVIDIA CC GPU + AMD SNP on H100",
           "jobName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-tests-on-amd64",
           "fullName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-tests-on-amd64",
-          "status": "not_run",
+          "status": "failed",
           "categories": [
             "tee",
             "nvidia"
           ],
           "isRequired": false,
-          "duration": "N/A",
-          "lastFailure": "Never",
+          "duration": "66m 16s",
+          "lastFailure": "11h ago",
           "lastSuccess": "Yesterday",
           "weatherHistory": [
             {
@@ -1082,21 +1171,110 @@
             },
             {
               "date": "2026-11-30T00:00:00.000Z",
-              "status": "none",
+              "status": "failed",
               "runId": "46327718945",
               "jobId": "141554048981",
-              "duration": "N/A",
-              "failureStep": null,
-              "failureDetails": null
+              "duration": "66m 16s",
+              "failureStep": "k8s-nvidia-vllm.bats, k8s-nvidia-nim.bats",
+              "failureDetails": {
+                "failures": [
+                  {
+                    "number": 1,
+                    "name": "setup_file failed",
+                    "comment": "",
+                    "file": "k8s-nvidia-vllm.bats"
+                  },
+                  {
+                    "number": 1,
+                    "name": "setup_file failed",
+                    "comment": "",
+                    "file": "k8s-nvidia-nim.bats"
+                  },
+                  {
+                    "number": 1,
+                    "name": "setup_file failed",
+                    "comment": "",
+                    "file": "##[group]k8s-nvidia-nim.bats"
+                  },
+                  {
+                    "number": 1,
+                    "name": "setup_file failed",
+                    "comment": "",
+                    "file": "##[group]k8s-nvidia-vllm.bats"
+                  }
+                ],
+                "stats": {
+                  "total": 44,
+                  "passed": 40,
+                  "failed": 4,
+                  "skipped": 0
+                },
+                "batsFiles": [
+                  "k8s-nvidia-vllm.bats",
+                  "k8s-nvidia-nim.bats"
+                ]
+              }
             }
           ],
-          "failureCount": 0,
-          "failedTestsInWeather": [],
+          "failureCount": 1,
+          "failedTestsInWeather": [
+            {
+              "name": "setup_file failed",
+              "count": 1,
+              "dates": [
+                "2026-11-30"
+              ],
+              "files": [
+                "k8s-nvidia-vllm.bats"
+              ]
+            }
+          ],
           "retried": 0,
           "setupRetry": false,
           "runId": "46327718945",
           "jobId": "141554048981",
-          "error": null,
+          "error": {
+            "step": "k8s-nvidia-vllm.bats, k8s-nvidia-nim.bats, ##[group]k8s-nvidia-nim.bats, ##[group]k8s-nvidia-vllm.bats",
+            "batsFiles": [
+              "k8s-nvidia-vllm.bats",
+              "k8s-nvidia-nim.bats",
+              "##[group]k8s-nvidia-nim.bats",
+              "##[group]k8s-nvidia-vllm.bats"
+            ],
+            "testResults": {
+              "total": 44,
+              "passed": 40,
+              "failed": 4,
+              "skipped": 0
+            },
+            "failures": [
+              {
+                "number": 1,
+                "name": "setup_file failed",
+                "comment": "",
+                "file": "k8s-nvidia-vllm.bats"
+              },
+              {
+                "number": 1,
+                "name": "setup_file failed",
+                "comment": "",
+                "file": "k8s-nvidia-nim.bats"
+              },
+              {
+                "number": 1,
+                "name": "setup_file failed",
+                "comment": "",
+                "file": "##[group]k8s-nvidia-nim.bats"
+              },
+              {
+                "number": 1,
+                "name": "setup_file failed",
+                "comment": "",
+                "file": "##[group]k8s-nvidia-vllm.bats"
+              }
+            ],
+            "output": "not ok 1 - setup_file failed\nnot ok 1 - setup_file failed\nnot ok 1 - setup_file failed\nnot ok 1 - setup_file failed"
+          },
           "maintainers": [
             "@fidencio"
           ]
@@ -1113,7 +1291,7 @@
           "isRequired": false,
           "duration": "57m 33s",
           "lastFailure": "Never",
-          "lastSuccess": "2h ago",
+          "lastSuccess": "12h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -1230,7 +1408,7 @@
           "isRequired": true,
           "duration": "59m 23s",
           "lastFailure": "Never",
-          "lastSuccess": "2h ago",
+          "lastSuccess": "12h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -1346,9 +1524,9 @@
             "ibm"
           ],
           "isRequired": false,
-          "duration": "0m 7s",
+          "duration": "0m 8s",
           "lastFailure": "Never",
-          "lastSuccess": "21h ago",
+          "lastSuccess": "7h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -1433,10 +1611,10 @@
             },
             {
               "date": "2026-11-30T00:00:00.000Z",
-              "status": "none",
-              "runId": null,
-              "jobId": null,
-              "duration": null,
+              "status": "passed",
+              "runId": "46356777259",
+              "jobId": "141642608513",
+              "duration": "0m 8s",
               "failureStep": null,
               "failureDetails": null
             }
@@ -1445,8 +1623,8 @@
           "failedTestsInWeather": [],
           "retried": 0,
           "setupRetry": false,
-          "runId": "46227215367",
-          "jobId": "141234873033",
+          "runId": "46356777259",
+          "jobId": "141642608513",
           "error": null,
           "maintainers": [
             "@BbolroC"
@@ -1457,15 +1635,15 @@
           "name": "CC Secure Execution E2E tests - Go (s390x)",
           "jobName": "check-internal-test-result (cc-se-e2e-tests-go)",
           "fullName": "check-internal-test-result (cc-se-e2e-tests-go)",
-          "status": "failed",
+          "status": "passed",
           "categories": [
             "tee",
             "ibm"
           ],
           "isRequired": false,
-          "duration": "0m 12s",
-          "lastFailure": "21h ago",
-          "lastSuccess": "Yesterday",
+          "duration": "0m 10s",
+          "lastFailure": "Yesterday",
+          "lastSuccess": "7h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -1550,10 +1728,10 @@
             },
             {
               "date": "2026-11-30T00:00:00.000Z",
-              "status": "none",
-              "runId": null,
-              "jobId": null,
-              "duration": null,
+              "status": "passed",
+              "runId": "46356777259",
+              "jobId": "141642608617",
+              "duration": "0m 10s",
               "failureStep": null,
               "failureDetails": null
             }
@@ -1562,12 +1740,9 @@
           "failedTestsInWeather": [],
           "retried": 0,
           "setupRetry": false,
-          "runId": "46227215367",
-          "jobId": "141234873024",
-          "error": {
-            "step": "Fetch a test result for {{ matrix.test_title }}",
-            "output": "View full log on GitHub for details"
-          },
+          "runId": "46356777259",
+          "jobId": "141642608617",
+          "error": null,
           "maintainers": [
             "@BbolroC"
           ]
@@ -1584,8 +1759,8 @@
           ],
           "isRequired": false,
           "duration": "0m 13s",
-          "lastFailure": "3 days ago",
-          "lastSuccess": "21h ago",
+          "lastFailure": "4 days ago",
+          "lastSuccess": "7h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -1670,10 +1845,10 @@
             },
             {
               "date": "2026-11-30T00:00:00.000Z",
-              "status": "none",
-              "runId": null,
-              "jobId": null,
-              "duration": null,
+              "status": "passed",
+              "runId": "46356777259",
+              "jobId": "141642608317",
+              "duration": "0m 13s",
               "failureStep": null,
               "failureDetails": null
             }
@@ -1682,8 +1857,8 @@
           "failedTestsInWeather": [],
           "retried": 0,
           "setupRetry": false,
-          "runId": "46227215367",
-          "jobId": "141234873001",
+          "runId": "46356777259",
+          "jobId": "141642608317",
           "error": null,
           "maintainers": [
             "@BbolroC"
@@ -3125,9 +3300,9 @@
             "ibm"
           ],
           "isRequired": false,
-          "duration": "0m 7s",
+          "duration": "0m 6s",
           "lastFailure": "Never",
-          "lastSuccess": "21h ago",
+          "lastSuccess": "7h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -3212,10 +3387,10 @@
             },
             {
               "date": "2026-11-30T00:00:00.000Z",
-              "status": "none",
-              "runId": null,
-              "jobId": null,
-              "duration": null,
+              "status": "passed",
+              "runId": "46356777259",
+              "jobId": "141642608451",
+              "duration": "0m 6s",
               "failureStep": null,
               "failureDetails": null
             }
@@ -3224,8 +3399,8 @@
           "failedTestsInWeather": [],
           "retried": 0,
           "setupRetry": false,
-          "runId": "46227215367",
-          "jobId": "141234872798",
+          "runId": "46356777259",
+          "jobId": "141642608451",
           "error": null,
           "maintainers": [
             "@BbolroC"
@@ -3242,9 +3417,9 @@
             "ibm"
           ],
           "isRequired": false,
-          "duration": "0m 7s",
+          "duration": "0m 8s",
           "lastFailure": "Never",
-          "lastSuccess": "21h ago",
+          "lastSuccess": "7h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -3329,10 +3504,10 @@
             },
             {
               "date": "2026-11-30T00:00:00.000Z",
-              "status": "none",
-              "runId": null,
-              "jobId": null,
-              "duration": null,
+              "status": "passed",
+              "runId": "46356777259",
+              "jobId": "141642608513",
+              "duration": "0m 8s",
               "failureStep": null,
               "failureDetails": null
             }
@@ -3341,8 +3516,8 @@
           "failedTestsInWeather": [],
           "retried": 0,
           "setupRetry": false,
-          "runId": "46227215367",
-          "jobId": "141234873033",
+          "runId": "46356777259",
+          "jobId": "141642608513",
           "error": null,
           "maintainers": [
             "@BbolroC"
@@ -3353,15 +3528,15 @@
           "name": "CC Secure Execution E2E tests (Go)",
           "jobName": "check-internal-test-result (cc-se-e2e-tests-go)",
           "fullName": "check-internal-test-result (cc-se-e2e-tests-go)",
-          "status": "failed",
+          "status": "passed",
           "categories": [
             "tee",
             "ibm"
           ],
           "isRequired": false,
-          "duration": "0m 12s",
-          "lastFailure": "21h ago",
-          "lastSuccess": "Yesterday",
+          "duration": "0m 10s",
+          "lastFailure": "Yesterday",
+          "lastSuccess": "7h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -3446,10 +3621,10 @@
             },
             {
               "date": "2026-11-30T00:00:00.000Z",
-              "status": "none",
-              "runId": null,
-              "jobId": null,
-              "duration": null,
+              "status": "passed",
+              "runId": "46356777259",
+              "jobId": "141642608617",
+              "duration": "0m 10s",
               "failureStep": null,
               "failureDetails": null
             }
@@ -3458,12 +3633,9 @@
           "failedTestsInWeather": [],
           "retried": 0,
           "setupRetry": false,
-          "runId": "46227215367",
-          "jobId": "141234873024",
-          "error": {
-            "step": "Fetch a test result for {{ matrix.test_title }}",
-            "output": "View full log on GitHub for details"
-          },
+          "runId": "46356777259",
+          "jobId": "141642608617",
+          "error": null,
           "maintainers": [
             "@BbolroC"
           ]
@@ -3480,8 +3652,8 @@
           ],
           "isRequired": false,
           "duration": "0m 13s",
-          "lastFailure": "3 days ago",
-          "lastSuccess": "21h ago",
+          "lastFailure": "4 days ago",
+          "lastSuccess": "7h ago",
           "weatherHistory": [
             {
               "date": "2026-11-21T00:00:00.000Z",
@@ -3566,10 +3738,10 @@
             },
             {
               "date": "2026-11-30T00:00:00.000Z",
-              "status": "none",
-              "runId": null,
-              "jobId": null,
-              "duration": null,
+              "status": "passed",
+              "runId": "46356777259",
+              "jobId": "141642608317",
+              "duration": "0m 13s",
               "failureStep": null,
               "failureDetails": null
             }
@@ -3578,8 +3750,8 @@
           "failedTestsInWeather": [],
           "retried": 0,
           "setupRetry": false,
-          "runId": "46227215367",
-          "jobId": "141234873001",
+          "runId": "46356777259",
+          "jobId": "141642608317",
           "error": null,
           "maintainers": [
             "@BbolroC"
@@ -3598,15 +3770,15 @@
         "name": "check-internal-test-result (cc-se-e2e-tests-go)",
         "jobName": "check-internal-test-result (cc-se-e2e-tests-go)",
         "fullName": "check-internal-test-result (cc-se-e2e-tests-go)",
-        "status": "failed",
+        "status": "passed",
         "categories": [
           "tee",
           "ibm"
         ],
         "isRequired": false,
-        "duration": "0m 12s",
-        "lastFailure": "21h ago",
-        "lastSuccess": "Yesterday",
+        "duration": "0m 10s",
+        "lastFailure": "Yesterday",
+        "lastSuccess": "7h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -3691,10 +3863,10 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46356777259",
+            "jobId": "141642608617",
+            "duration": "0m 10s",
             "failureStep": null,
             "failureDetails": null
           }
@@ -3703,12 +3875,9 @@
         "failedTestsInWeather": [],
         "retried": 0,
         "setupRetry": false,
-        "runId": "46227215367",
-        "jobId": "141234873024",
-        "error": {
-          "step": "Fetch a test result for {{ matrix.test_title }}",
-          "output": "View full log on GitHub for details"
-        },
+        "runId": "46356777259",
+        "jobId": "141642608617",
+        "error": null,
         "maintainers": [
           "@BbolroC"
         ]
@@ -3725,8 +3894,8 @@
         ],
         "isRequired": false,
         "duration": "0m 13s",
-        "lastFailure": "3 days ago",
-        "lastSuccess": "21h ago",
+        "lastFailure": "4 days ago",
+        "lastSuccess": "7h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -3811,10 +3980,10 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46356777259",
+            "jobId": "141642608317",
+            "duration": "0m 13s",
             "failureStep": null,
             "failureDetails": null
           }
@@ -3823,8 +3992,8 @@
         "failedTestsInWeather": [],
         "retried": 0,
         "setupRetry": false,
-        "runId": "46227215367",
-        "jobId": "141234873001",
+        "runId": "46356777259",
+        "jobId": "141642608317",
         "error": null,
         "maintainers": [
           "@BbolroC"
@@ -3841,9 +4010,9 @@
           "ibm"
         ],
         "isRequired": false,
-        "duration": "0m 7s",
+        "duration": "0m 8s",
         "lastFailure": "Never",
-        "lastSuccess": "21h ago",
+        "lastSuccess": "7h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -3928,10 +4097,10 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46356777259",
+            "jobId": "141642608513",
+            "duration": "0m 8s",
             "failureStep": null,
             "failureDetails": null
           }
@@ -3940,8 +4109,8 @@
         "failedTestsInWeather": [],
         "retried": 0,
         "setupRetry": false,
-        "runId": "46227215367",
-        "jobId": "141234873033",
+        "runId": "46356777259",
+        "jobId": "141642608513",
         "error": null,
         "maintainers": [
           "@BbolroC"
@@ -3957,9 +4126,9 @@
           "ibm"
         ],
         "isRequired": false,
-        "duration": "0m 7s",
+        "duration": "0m 6s",
         "lastFailure": "Never",
-        "lastSuccess": "21h ago",
+        "lastSuccess": "7h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -4044,10 +4213,10 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46356777259",
+            "jobId": "141642608451",
+            "duration": "0m 6s",
             "failureStep": null,
             "failureDetails": null
           }
@@ -4056,8 +4225,8 @@
         "failedTestsInWeather": [],
         "retried": 0,
         "setupRetry": false,
-        "runId": "46227215367",
-        "jobId": "141234872798",
+        "runId": "46356777259",
+        "jobId": "141642608451",
         "error": null,
         "maintainers": [
           "@BbolroC"
@@ -4073,7 +4242,7 @@
         "isRequired": false,
         "duration": "0m 43s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -4184,7 +4353,7 @@
         "isRequired": false,
         "duration": "0m 44s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -4295,7 +4464,7 @@
         "isRequired": false,
         "duration": "0m 56s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -4406,7 +4575,7 @@
         "isRequired": false,
         "duration": "0m 54s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -4517,7 +4686,7 @@
         "isRequired": false,
         "duration": "0m 53s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -4630,7 +4799,7 @@
         "isRequired": false,
         "duration": "0m 44s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -4741,7 +4910,7 @@
         "isRequired": false,
         "duration": "0m 51s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -4852,7 +5021,7 @@
         "isRequired": false,
         "duration": "0m 51s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -4963,7 +5132,7 @@
         "isRequired": false,
         "duration": "0m 59s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -5074,7 +5243,7 @@
         "isRequired": false,
         "duration": "0m 43s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -5187,7 +5356,7 @@
         "isRequired": false,
         "duration": "0m 44s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -5298,7 +5467,7 @@
         "isRequired": false,
         "duration": "0m 52s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -5409,7 +5578,7 @@
         "isRequired": false,
         "duration": "0m 57s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -5520,7 +5689,7 @@
         "isRequired": false,
         "duration": "0m 43s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -5633,7 +5802,7 @@
         "isRequired": false,
         "duration": "0m 53s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -5746,7 +5915,7 @@
         "isRequired": false,
         "duration": "0m 50s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -5857,7 +6026,7 @@
         "isRequired": false,
         "duration": "0m 39s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -5968,7 +6137,7 @@
         "isRequired": false,
         "duration": "0m 48s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -6079,7 +6248,7 @@
         "isRequired": false,
         "duration": "0m 53s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -6192,7 +6361,7 @@
         "isRequired": false,
         "duration": "0m 37s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -6305,7 +6474,7 @@
         "isRequired": false,
         "duration": "0m 40s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -6416,7 +6585,7 @@
         "isRequired": false,
         "duration": "0m 40s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -6527,7 +6696,7 @@
         "isRequired": false,
         "duration": "0m 49s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -6638,7 +6807,7 @@
         "isRequired": false,
         "duration": "1m 4s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -6751,7 +6920,7 @@
         "isRequired": false,
         "duration": "1m 18s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -6862,7 +7031,7 @@
         "isRequired": false,
         "duration": "1m 6s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -6973,7 +7142,7 @@
         "isRequired": false,
         "duration": "1m 3s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -7084,7 +7253,7 @@
         "isRequired": false,
         "duration": "0m 51s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -7197,7 +7366,7 @@
         "isRequired": false,
         "duration": "0m 51s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -7310,7 +7479,7 @@
         "isRequired": false,
         "duration": "1m 3s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -7423,7 +7592,7 @@
         "isRequired": false,
         "duration": "1m 7s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -7536,7 +7705,7 @@
         "isRequired": false,
         "duration": "1m 18s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -7647,7 +7816,7 @@
         "isRequired": false,
         "duration": "0m 58s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -7758,7 +7927,7 @@
         "isRequired": false,
         "duration": "0m 44s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -7869,7 +8038,7 @@
         "isRequired": false,
         "duration": "0m 55s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -7980,7 +8149,7 @@
         "isRequired": false,
         "duration": "1m 23s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -8091,7 +8260,7 @@
         "isRequired": false,
         "duration": "1m 9s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -8202,7 +8371,7 @@
         "isRequired": false,
         "duration": "4m 51s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -8315,7 +8484,7 @@
         "isRequired": false,
         "duration": "0m 21s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -8426,7 +8595,7 @@
         "isRequired": false,
         "duration": "0m 42s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -8537,7 +8706,7 @@
         "isRequired": false,
         "duration": "0m 45s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -8648,7 +8817,7 @@
         "isRequired": false,
         "duration": "0m 55s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -8759,7 +8928,7 @@
         "isRequired": false,
         "duration": "0m 55s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -8870,7 +9039,7 @@
         "isRequired": false,
         "duration": "0m 15s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -9536,7 +9705,7 @@
         "isRequired": false,
         "duration": "3m 26s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -9758,7 +9927,7 @@
         "isRequired": false,
         "duration": "0m 7s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -9871,7 +10040,7 @@
         "isRequired": false,
         "duration": "0m 11s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -9984,7 +10153,7 @@
         "isRequired": false,
         "duration": "0m 11s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -10095,7 +10264,7 @@
         "isRequired": false,
         "duration": "0m 3s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -10206,7 +10375,7 @@
         "isRequired": false,
         "duration": "0m 5s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -10317,7 +10486,7 @@
         "isRequired": false,
         "duration": "0m 47s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -10428,7 +10597,7 @@
         "isRequired": false,
         "duration": "0m 44s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -10539,7 +10708,7 @@
         "isRequired": false,
         "duration": "0m 43s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -10650,7 +10819,7 @@
         "isRequired": false,
         "duration": "0m 39s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -10763,7 +10932,7 @@
         "isRequired": false,
         "duration": "0m 47s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -10874,7 +11043,7 @@
         "isRequired": false,
         "duration": "0m 48s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -10985,7 +11154,7 @@
         "isRequired": false,
         "duration": "0m 48s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -11096,7 +11265,7 @@
         "isRequired": false,
         "duration": "0m 45s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -11207,7 +11376,7 @@
         "isRequired": false,
         "duration": "0m 36s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -11320,7 +11489,7 @@
         "isRequired": false,
         "duration": "0m 47s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -11431,7 +11600,7 @@
         "isRequired": false,
         "duration": "0m 41s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -11544,7 +11713,7 @@
         "isRequired": true,
         "duration": "0m 49s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -11655,7 +11824,7 @@
         "isRequired": false,
         "duration": "0m 44s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -11766,7 +11935,7 @@
         "isRequired": false,
         "duration": "0m 46s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -11877,7 +12046,7 @@
         "isRequired": false,
         "duration": "0m 44s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -11988,7 +12157,7 @@
         "isRequired": false,
         "duration": "0m 47s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -12099,7 +12268,7 @@
         "isRequired": false,
         "duration": "0m 41s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -12210,7 +12379,7 @@
         "isRequired": false,
         "duration": "0m 58s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -12323,7 +12492,7 @@
         "isRequired": false,
         "duration": "0m 46s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -12434,7 +12603,7 @@
         "isRequired": false,
         "duration": "0m 46s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -12545,7 +12714,7 @@
         "isRequired": false,
         "duration": "0m 48s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -12658,7 +12827,7 @@
         "isRequired": false,
         "duration": "0m 47s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -12771,7 +12940,7 @@
         "isRequired": false,
         "duration": "0m 59s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -12884,7 +13053,7 @@
         "isRequired": false,
         "duration": "1m 11s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -12995,7 +13164,7 @@
         "isRequired": false,
         "duration": "0m 55s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -13106,7 +13275,7 @@
         "isRequired": false,
         "duration": "0m 46s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -13217,7 +13386,7 @@
         "isRequired": false,
         "duration": "1m 1s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -13328,7 +13497,7 @@
         "isRequired": false,
         "duration": "0m 59s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -13439,7 +13608,7 @@
         "isRequired": false,
         "duration": "5m 0s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -13552,7 +13721,7 @@
         "isRequired": false,
         "duration": "0m 20s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -13663,7 +13832,7 @@
         "isRequired": false,
         "duration": "0m 36s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -13774,7 +13943,7 @@
         "isRequired": false,
         "duration": "0m 46s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -13885,7 +14054,7 @@
         "isRequired": false,
         "duration": "0m 13s",
         "lastFailure": "4 days ago",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -14218,7 +14387,7 @@
         "isRequired": false,
         "duration": "1m 47s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -14440,7 +14609,7 @@
         "isRequired": false,
         "duration": "0m 3s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -14553,7 +14722,7 @@
         "isRequired": false,
         "duration": "0m 4s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -14666,7 +14835,7 @@
         "isRequired": false,
         "duration": "0m 5s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -14777,7 +14946,7 @@
         "isRequired": false,
         "duration": "0m 3s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -14888,7 +15057,7 @@
         "isRequired": false,
         "duration": "0m 3s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -14999,7 +15168,7 @@
         "isRequired": false,
         "duration": "2m 30s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -15110,7 +15279,7 @@
         "isRequired": false,
         "duration": "1m 10s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -15221,7 +15390,7 @@
         "isRequired": false,
         "duration": "1m 52s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -15332,7 +15501,7 @@
         "isRequired": false,
         "duration": "2m 59s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -15443,7 +15612,7 @@
         "isRequired": false,
         "duration": "2m 4s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -15554,7 +15723,7 @@
         "isRequired": false,
         "duration": "1m 57s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -15665,7 +15834,7 @@
         "isRequired": false,
         "duration": "2m 57s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -15776,7 +15945,7 @@
         "isRequired": false,
         "duration": "10m 40s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -15889,7 +16058,7 @@
         "isRequired": false,
         "duration": "0m 36s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -16000,7 +16169,7 @@
         "isRequired": false,
         "duration": "0m 51s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -16111,7 +16280,7 @@
         "isRequired": false,
         "duration": "0m 3s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -16224,7 +16393,7 @@
         "isRequired": false,
         "duration": "1m 12s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -16338,7 +16507,7 @@
         "isRequired": false,
         "duration": "1m 14s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -16451,7 +16620,7 @@
         "isRequired": false,
         "duration": "1m 15s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -16564,7 +16733,7 @@
         "isRequired": false,
         "duration": "1m 4s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -16677,7 +16846,7 @@
         "isRequired": false,
         "duration": "1m 15s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -16790,7 +16959,7 @@
         "isRequired": false,
         "duration": "1m 6s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -16903,7 +17072,7 @@
         "isRequired": false,
         "duration": "1m 13s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -17016,7 +17185,7 @@
         "isRequired": false,
         "duration": "1m 13s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -17129,7 +17298,7 @@
         "isRequired": false,
         "duration": "2m 8s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -17243,7 +17412,7 @@
         "isRequired": false,
         "duration": "2m 0s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -17356,7 +17525,7 @@
         "isRequired": false,
         "duration": "2m 25s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -17469,7 +17638,7 @@
         "isRequired": false,
         "duration": "2m 22s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -17582,7 +17751,7 @@
         "isRequired": false,
         "duration": "1m 44s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -17695,7 +17864,7 @@
         "isRequired": false,
         "duration": "1m 22s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -17808,7 +17977,7 @@
         "isRequired": false,
         "duration": "1m 15s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -17921,7 +18090,7 @@
         "isRequired": false,
         "duration": "7m 45s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -18035,7 +18204,7 @@
         "isRequired": false,
         "duration": "0m 23s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -18148,7 +18317,7 @@
         "isRequired": false,
         "duration": "1m 1s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -18261,7 +18430,7 @@
         "isRequired": false,
         "duration": "1m 11s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -18374,7 +18543,7 @@
         "isRequired": false,
         "duration": "1m 9s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -18487,7 +18656,7 @@
         "isRequired": false,
         "duration": "1m 5s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -18600,7 +18769,7 @@
         "isRequired": false,
         "duration": "0m 19s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -18713,7 +18882,7 @@
         "isRequired": false,
         "duration": "1m 7s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -18826,7 +18995,7 @@
         "isRequired": false,
         "duration": "0m 2s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -18940,7 +19109,7 @@
         "isRequired": false,
         "duration": "0m 4s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -19053,7 +19222,7 @@
         "isRequired": false,
         "duration": "0m 4s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -19164,7 +19333,7 @@
         "isRequired": false,
         "duration": "4m 34s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -19386,7 +19555,7 @@
         "isRequired": false,
         "duration": "1m 36s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -19497,7 +19666,7 @@
         "isRequired": false,
         "duration": "1m 31s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -19610,7 +19779,7 @@
         "isRequired": false,
         "duration": "1m 37s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -19721,7 +19890,7 @@
         "isRequired": false,
         "duration": "3m 38s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -19943,7 +20112,7 @@
         "isRequired": false,
         "duration": "1m 0s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -20054,7 +20223,7 @@
         "isRequired": false,
         "duration": "0m 49s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -20167,7 +20336,7 @@
         "isRequired": false,
         "duration": "1m 16s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -20278,7 +20447,7 @@
         "isRequired": false,
         "duration": "4m 51s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -20389,7 +20558,7 @@
         "isRequired": false,
         "duration": "5m 10s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -20500,7 +20669,7 @@
         "isRequired": false,
         "duration": "4m 33s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -20613,7 +20782,7 @@
         "isRequired": true,
         "duration": "4m 19s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -20726,7 +20895,7 @@
         "isRequired": true,
         "duration": "9m 18s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -20839,7 +21008,7 @@
         "isRequired": true,
         "duration": "9m 11s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -20952,7 +21121,7 @@
         "isRequired": true,
         "duration": "4m 50s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -21065,7 +21234,7 @@
         "isRequired": true,
         "duration": "9m 15s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -21178,7 +21347,7 @@
         "isRequired": true,
         "duration": "4m 11s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -21291,7 +21460,7 @@
         "isRequired": true,
         "duration": "9m 23s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -21404,7 +21573,7 @@
         "isRequired": true,
         "duration": "9m 14s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -21517,7 +21686,7 @@
         "isRequired": true,
         "duration": "4m 47s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -21630,7 +21799,7 @@
         "isRequired": true,
         "duration": "9m 36s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -21741,7 +21910,7 @@
         "isRequired": false,
         "duration": "1m 42s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -21854,7 +22023,7 @@
         "isRequired": false,
         "duration": "1m 6s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -21967,7 +22136,7 @@
         "isRequired": false,
         "duration": "1m 20s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -22080,7 +22249,7 @@
         "isRequired": false,
         "duration": "1m 36s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -22193,7 +22362,7 @@
         "isRequired": false,
         "duration": "0m 49s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -22304,7 +22473,7 @@
         "isRequired": false,
         "duration": "0m 38s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -22417,7 +22586,7 @@
         "isRequired": true,
         "duration": "2m 5s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -22528,7 +22697,7 @@
         "isRequired": false,
         "duration": "1m 17s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -22639,7 +22808,7 @@
         "isRequired": false,
         "duration": "1m 7s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -22750,7 +22919,7 @@
         "isRequired": false,
         "duration": "2m 18s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -22861,7 +23030,7 @@
         "isRequired": false,
         "duration": "2m 35s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -22974,7 +23143,7 @@
         "isRequired": false,
         "duration": "1m 34s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -23086,7 +23255,7 @@
         ],
         "isRequired": false,
         "duration": "1m 43s",
-        "lastFailure": "2h ago",
+        "lastFailure": "12h ago",
         "lastSuccess": "Yesterday",
         "weatherHistory": [
           {
@@ -23200,7 +23369,7 @@
         "isRequired": false,
         "duration": "2m 5s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -23313,7 +23482,7 @@
         "isRequired": true,
         "duration": "0m 59s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -23424,7 +23593,7 @@
         "isRequired": false,
         "duration": "1m 49s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -23537,7 +23706,7 @@
         "isRequired": true,
         "duration": "2m 25s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -23650,7 +23819,7 @@
         "isRequired": true,
         "duration": "1m 30s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -23761,7 +23930,7 @@
         "isRequired": false,
         "duration": "1m 11s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -23874,7 +24043,7 @@
         "isRequired": true,
         "duration": "2m 20s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -23985,7 +24154,7 @@
         "isRequired": false,
         "duration": "1m 16s",
         "lastFailure": "6 days ago",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -24098,7 +24267,7 @@
         "isRequired": true,
         "duration": "1m 12s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -24211,7 +24380,7 @@
         "isRequired": true,
         "duration": "1m 29s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -24322,7 +24491,7 @@
         "isRequired": false,
         "duration": "1m 20s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -24433,7 +24602,7 @@
         "isRequired": false,
         "duration": "1m 48s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -24659,7 +24828,7 @@
         "isRequired": false,
         "duration": "5m 15s",
         "lastFailure": "2 days ago",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -24772,7 +24941,7 @@
         "isRequired": false,
         "duration": "5m 28s",
         "lastFailure": "Yesterday",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -24885,7 +25054,7 @@
         "isRequired": false,
         "duration": "1m 1s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -24998,7 +25167,7 @@
         "isRequired": false,
         "duration": "1m 10s",
         "lastFailure": "Never",
-        "lastSuccess": "1h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -25111,7 +25280,7 @@
         "isRequired": true,
         "duration": "6m 0s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -25224,7 +25393,7 @@
         "isRequired": true,
         "duration": "3m 46s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -25337,7 +25506,7 @@
         "isRequired": true,
         "duration": "4m 30s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -25450,7 +25619,7 @@
         "isRequired": true,
         "duration": "4m 45s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -25563,7 +25732,7 @@
         "isRequired": true,
         "duration": "4m 44s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -25676,7 +25845,7 @@
         "isRequired": true,
         "duration": "5m 17s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -25789,7 +25958,7 @@
         "isRequired": true,
         "duration": "3m 50s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -25902,7 +26071,7 @@
         "isRequired": true,
         "duration": "4m 30s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -26015,7 +26184,7 @@
         "isRequired": true,
         "duration": "4m 47s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -26128,7 +26297,7 @@
         "isRequired": true,
         "duration": "4m 50s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -26239,7 +26408,7 @@
         "isRequired": false,
         "duration": "8m 26s",
         "lastFailure": "Never",
-        "lastSuccess": "1h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -26350,7 +26519,7 @@
         "isRequired": false,
         "duration": "8m 47s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -26463,7 +26632,7 @@
         "isRequired": false,
         "duration": "2m 48s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -26577,7 +26746,7 @@
         "isRequired": true,
         "duration": "2m 53s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -26688,7 +26857,7 @@
         "isRequired": false,
         "duration": "23m 14s",
         "lastFailure": "2 days ago",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -26799,7 +26968,7 @@
         "isRequired": false,
         "duration": "22m 29s",
         "lastFailure": "2 days ago",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -26912,7 +27081,7 @@
         "isRequired": true,
         "duration": "16m 5s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -27025,7 +27194,7 @@
         "isRequired": true,
         "duration": "38m 35s",
         "lastFailure": "11/23/2026",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -27138,7 +27307,7 @@
         "isRequired": true,
         "duration": "39m 39s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -27251,7 +27420,7 @@
         "isRequired": true,
         "duration": "16m 29s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -27364,7 +27533,7 @@
         "isRequired": true,
         "duration": "31m 29s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -27477,7 +27646,7 @@
         "isRequired": true,
         "duration": "16m 44s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -27590,7 +27759,7 @@
         "isRequired": true,
         "duration": "38m 10s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -27702,7 +27871,7 @@
         ],
         "isRequired": true,
         "duration": "24m 23s",
-        "lastFailure": "2h ago",
+        "lastFailure": "12h ago",
         "lastSuccess": "Yesterday",
         "weatherHistory": [
           {
@@ -27816,7 +27985,7 @@
         "isRequired": false,
         "duration": "20m 27s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -27929,7 +28098,7 @@
         "isRequired": true,
         "duration": "21m 5s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -28042,7 +28211,7 @@
         "isRequired": true,
         "duration": "18m 35s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -28153,7 +28322,7 @@
         "isRequired": false,
         "duration": "18m 6s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -28266,7 +28435,7 @@
         "isRequired": true,
         "duration": "20m 40s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -28379,7 +28548,7 @@
         "isRequired": true,
         "duration": "23m 57s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -28492,7 +28661,7 @@
         "isRequired": true,
         "duration": "20m 16s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -28605,7 +28774,7 @@
         "isRequired": true,
         "duration": "20m 18s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -28716,7 +28885,7 @@
         "isRequired": false,
         "duration": "19m 24s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -28829,7 +28998,7 @@
         "isRequired": true,
         "duration": "19m 47s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -28942,7 +29111,7 @@
         "isRequired": false,
         "duration": "18m 23s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -29055,7 +29224,7 @@
         "isRequired": false,
         "duration": "25m 29s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -29168,7 +29337,7 @@
         "isRequired": false,
         "duration": "21m 27s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -29281,7 +29450,7 @@
         "isRequired": false,
         "duration": "25m 30s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -29394,7 +29563,7 @@
         "isRequired": true,
         "duration": "23m 33s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -29507,7 +29676,7 @@
         "isRequired": true,
         "duration": "23m 41s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -29733,7 +29902,7 @@
         "isRequired": false,
         "duration": "28m 19s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -29846,7 +30015,7 @@
         "isRequired": false,
         "duration": "23m 18s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -29959,7 +30128,7 @@
         "isRequired": false,
         "duration": "26m 55s",
         "lastFailure": "Yesterday",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -30072,7 +30241,7 @@
         ],
         "isRequired": false,
         "duration": "64m 33s",
-        "lastFailure": "2h ago",
+        "lastFailure": "12h ago",
         "lastSuccess": "Yesterday",
         "weatherHistory": [
           {
@@ -30181,14 +30350,14 @@
         "name": "run-nvidia-gpu-snp-tests-on-amd64",
         "jobName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-tests-on-amd64",
         "fullName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-tests-on-amd64",
-        "status": "not_run",
+        "status": "failed",
         "categories": [
           "tee",
           "nvidia"
         ],
         "isRequired": false,
-        "duration": "N/A",
-        "lastFailure": "Never",
+        "duration": "66m 16s",
+        "lastFailure": "11h ago",
         "lastSuccess": "Yesterday",
         "weatherHistory": [
           {
@@ -30274,21 +30443,110 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
+            "status": "failed",
             "runId": "46327718945",
             "jobId": "141554048981",
-            "duration": "N/A",
-            "failureStep": null,
-            "failureDetails": null
+            "duration": "66m 16s",
+            "failureStep": "k8s-nvidia-vllm.bats, k8s-nvidia-nim.bats",
+            "failureDetails": {
+              "failures": [
+                {
+                  "number": 1,
+                  "name": "setup_file failed",
+                  "comment": "",
+                  "file": "k8s-nvidia-vllm.bats"
+                },
+                {
+                  "number": 1,
+                  "name": "setup_file failed",
+                  "comment": "",
+                  "file": "k8s-nvidia-nim.bats"
+                },
+                {
+                  "number": 1,
+                  "name": "setup_file failed",
+                  "comment": "",
+                  "file": "##[group]k8s-nvidia-nim.bats"
+                },
+                {
+                  "number": 1,
+                  "name": "setup_file failed",
+                  "comment": "",
+                  "file": "##[group]k8s-nvidia-vllm.bats"
+                }
+              ],
+              "stats": {
+                "total": 44,
+                "passed": 40,
+                "failed": 4,
+                "skipped": 0
+              },
+              "batsFiles": [
+                "k8s-nvidia-vllm.bats",
+                "k8s-nvidia-nim.bats"
+              ]
+            }
           }
         ],
-        "failureCount": 0,
-        "failedTestsInWeather": [],
+        "failureCount": 1,
+        "failedTestsInWeather": [
+          {
+            "name": "setup_file failed",
+            "count": 1,
+            "dates": [
+              "2026-11-30"
+            ],
+            "files": [
+              "k8s-nvidia-vllm.bats"
+            ]
+          }
+        ],
         "retried": 0,
         "setupRetry": false,
         "runId": "46327718945",
         "jobId": "141554048981",
-        "error": null,
+        "error": {
+          "step": "k8s-nvidia-vllm.bats, k8s-nvidia-nim.bats, ##[group]k8s-nvidia-nim.bats, ##[group]k8s-nvidia-vllm.bats",
+          "batsFiles": [
+            "k8s-nvidia-vllm.bats",
+            "k8s-nvidia-nim.bats",
+            "##[group]k8s-nvidia-nim.bats",
+            "##[group]k8s-nvidia-vllm.bats"
+          ],
+          "testResults": {
+            "total": 44,
+            "passed": 40,
+            "failed": 4,
+            "skipped": 0
+          },
+          "failures": [
+            {
+              "number": 1,
+              "name": "setup_file failed",
+              "comment": "",
+              "file": "k8s-nvidia-vllm.bats"
+            },
+            {
+              "number": 1,
+              "name": "setup_file failed",
+              "comment": "",
+              "file": "k8s-nvidia-nim.bats"
+            },
+            {
+              "number": 1,
+              "name": "setup_file failed",
+              "comment": "",
+              "file": "##[group]k8s-nvidia-nim.bats"
+            },
+            {
+              "number": 1,
+              "name": "setup_file failed",
+              "comment": "",
+              "file": "##[group]k8s-nvidia-vllm.bats"
+            }
+          ],
+          "output": "not ok 1 - setup_file failed\nnot ok 1 - setup_file failed\nnot ok 1 - setup_file failed\nnot ok 1 - setup_file failed"
+        },
         "maintainers": [
           "@fidencio"
         ]
@@ -30305,7 +30563,7 @@
         "isRequired": false,
         "duration": "15m 34s",
         "lastFailure": "11/23/2026",
-        "lastSuccess": "1h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -30567,7 +30825,7 @@
         "isRequired": false,
         "duration": "20m 17s",
         "lastFailure": "Never",
-        "lastSuccess": "1h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -30678,7 +30936,7 @@
         "isRequired": false,
         "duration": "23m 12s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -30792,7 +31050,7 @@
         "isRequired": false,
         "duration": "21m 53s",
         "lastFailure": "Never",
-        "lastSuccess": "1h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -30906,7 +31164,7 @@
         "isRequired": false,
         "duration": "24m 55s",
         "lastFailure": "Never",
-        "lastSuccess": "1h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -31020,7 +31278,7 @@
         "isRequired": false,
         "duration": "36m 45s",
         "lastFailure": "Never",
-        "lastSuccess": "1h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -31138,7 +31396,7 @@
         "isRequired": true,
         "duration": "45m 19s",
         "lastFailure": "Never",
-        "lastSuccess": "1h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -31253,7 +31511,7 @@
         "isRequired": true,
         "duration": "23m 37s",
         "lastFailure": "Never",
-        "lastSuccess": "1h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -31366,7 +31624,7 @@
         "isRequired": false,
         "duration": "57m 33s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -31483,7 +31741,7 @@
         "isRequired": true,
         "duration": "53m 35s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -31601,7 +31859,7 @@
         "isRequired": true,
         "duration": "59m 23s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -31718,7 +31976,7 @@
         "isRequired": false,
         "duration": "31m 59s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -31831,7 +32089,7 @@
         "isRequired": false,
         "duration": "31m 57s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -31944,7 +32202,7 @@
         "isRequired": false,
         "duration": "30m 54s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -32057,7 +32315,7 @@
         "isRequired": false,
         "duration": "30m 18s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -32171,7 +32429,7 @@
         "isRequired": true,
         "duration": "73m 39s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -32289,7 +32547,7 @@
         "isRequired": true,
         "duration": "65m 51s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -32399,14 +32657,14 @@
         "name": "run-k8s-tests-on-tee (tdx, qemu-tdx)",
         "jobName": "kata-containers-ci-on-push / run-kata-coco-tests / run-k8s-tests-on-tee (tdx, qemu-tdx)",
         "fullName": "kata-containers-ci-on-push / run-kata-coco-tests / run-k8s-tests-on-tee (tdx, qemu-tdx)",
-        "status": "not_run",
+        "status": "passed",
         "categories": [
           "tee"
         ],
         "isRequired": false,
-        "duration": "N/A",
+        "duration": "77m 42s",
         "lastFailure": "Never",
-        "lastSuccess": "Yesterday",
+        "lastSuccess": "10h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -32491,10 +32749,10 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
+            "status": "passed",
             "runId": "46327718945",
             "jobId": "141554049594",
-            "duration": "N/A",
+            "duration": "77m 42s",
             "failureStep": null,
             "failureDetails": null
           }
@@ -32522,7 +32780,7 @@
         "isRequired": false,
         "duration": "93m 9s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -32751,7 +33009,7 @@
         "isRequired": false,
         "duration": "62m 10s",
         "lastFailure": "11/21/2026",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -32862,7 +33120,7 @@
         "isRequired": false,
         "duration": "7m 27s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -32975,7 +33233,7 @@
         "isRequired": false,
         "duration": "20m 44s",
         "lastFailure": "11/22/2026",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -33086,7 +33344,7 @@
         "isRequired": false,
         "duration": "19m 59s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -33197,7 +33455,7 @@
         "isRequired": false,
         "duration": "17m 58s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -33308,7 +33566,7 @@
         "isRequired": false,
         "duration": "16m 56s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -33419,7 +33677,7 @@
         "isRequired": false,
         "duration": "25m 58s",
         "lastFailure": "Yesterday",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -33529,7 +33787,7 @@
         "categories": [],
         "isRequired": false,
         "duration": "6m 45s",
-        "lastFailure": "2h ago",
+        "lastFailure": "12h ago",
         "lastSuccess": "Yesterday",
         "weatherHistory": [
           {
@@ -33643,7 +33901,7 @@
         "isRequired": false,
         "duration": "1m 59s",
         "lastFailure": "Never",
-        "lastSuccess": "2h ago",
+        "lastSuccess": "12h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -33864,7 +34122,7 @@
         "categories": [],
         "isRequired": false,
         "duration": "12m 53s",
-        "lastFailure": "2h ago",
+        "lastFailure": "12h ago",
         "lastSuccess": "Yesterday",
         "weatherHistory": [
           {
@@ -33984,9 +34242,9 @@
         "jobName": "Build Docker/Helm e2e materials / Build image coco-as-grpc (linux/amd64)",
         "fullName": "Build Docker/Helm e2e materials / Build image coco-as-grpc (linux/amd64)",
         "status": "passed",
-        "duration": "11m 26s",
+        "duration": "11m 41s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -34062,17 +34320,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141624684830",
+            "duration": "11m 41s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141222528960",
+        "runId": "46351133126",
+        "jobId": "141624684830",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -34083,9 +34341,9 @@
         "jobName": "Build Docker/Helm e2e materials / Build image coco-as-grpc (linux/arm64)",
         "fullName": "Build Docker/Helm e2e materials / Build image coco-as-grpc (linux/arm64)",
         "status": "passed",
-        "duration": "8m 34s",
+        "duration": "7m 31s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -34161,17 +34419,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141624684833",
+            "duration": "7m 31s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141222528996",
+        "runId": "46351133126",
+        "jobId": "141624684833",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -34182,9 +34440,9 @@
         "jobName": "Build Docker/Helm e2e materials / Build image kbs-grpc-as (linux/amd64)",
         "fullName": "Build Docker/Helm e2e materials / Build image kbs-grpc-as (linux/amd64)",
         "status": "passed",
-        "duration": "9m 23s",
+        "duration": "9m 40s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -34260,17 +34518,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141624684789",
+            "duration": "9m 40s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141222528845",
+        "runId": "46351133126",
+        "jobId": "141624684789",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -34281,9 +34539,9 @@
         "jobName": "Build Docker/Helm e2e materials / Build image kbs-grpc-as (linux/arm64)",
         "fullName": "Build Docker/Helm e2e materials / Build image kbs-grpc-as (linux/arm64)",
         "status": "passed",
-        "duration": "7m 5s",
+        "duration": "7m 13s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -34359,17 +34617,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141624684817",
+            "duration": "7m 13s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141222529030",
+        "runId": "46351133126",
+        "jobId": "141624684817",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -34380,9 +34638,9 @@
         "jobName": "Build Docker/Helm e2e materials / Build image rvps (linux/amd64)",
         "fullName": "Build Docker/Helm e2e materials / Build image rvps (linux/amd64)",
         "status": "passed",
-        "duration": "6m 30s",
+        "duration": "6m 40s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -34458,17 +34716,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141624684772",
+            "duration": "6m 40s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141222529026",
+        "runId": "46351133126",
+        "jobId": "141624684772",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -34479,9 +34737,9 @@
         "jobName": "Build Docker/Helm e2e materials / Build image rvps (linux/arm64)",
         "fullName": "Build Docker/Helm e2e materials / Build image rvps (linux/arm64)",
         "status": "passed",
-        "duration": "4m 56s",
+        "duration": "4m 51s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -34557,17 +34815,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141624684800",
+            "duration": "4m 51s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141222528973",
+        "runId": "46351133126",
+        "jobId": "141624684800",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -34578,9 +34836,9 @@
         "jobName": "Build Docker/Helm e2e materials / Build kbs-client default (linux/amd64)",
         "fullName": "Build Docker/Helm e2e materials / Build kbs-client default (linux/amd64)",
         "status": "passed",
-        "duration": "2m 53s",
+        "duration": "3m 11s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -34656,17 +34914,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141624684027",
+            "duration": "3m 11s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141222528952",
+        "runId": "46351133126",
+        "jobId": "141624684027",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -34677,9 +34935,9 @@
         "jobName": "Build Docker/Helm e2e materials / Build kbs-client snp (linux/amd64)",
         "fullName": "Build Docker/Helm e2e materials / Build kbs-client snp (linux/amd64)",
         "status": "passed",
-        "duration": "3m 37s",
+        "duration": "3m 13s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -34755,17 +35013,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141624684052",
+            "duration": "3m 13s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141222528978",
+        "runId": "46351133126",
+        "jobId": "141624684052",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -34776,9 +35034,9 @@
         "jobName": "Build Docker/Helm e2e materials / Build kbs-client tdx (linux/amd64)",
         "fullName": "Build Docker/Helm e2e materials / Build kbs-client tdx (linux/amd64)",
         "status": "passed",
-        "duration": "2m 46s",
+        "duration": "3m 44s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -34854,17 +35112,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141624684095",
+            "duration": "3m 44s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141222529037",
+        "runId": "46351133126",
+        "jobId": "141624684095",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -34877,7 +35135,7 @@
         "status": "passed",
         "duration": "0m 38s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -34953,17 +35211,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141628642762",
+            "duration": "0m 38s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141225239918",
+        "runId": "46351133126",
+        "jobId": "141628642762",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -34974,9 +35232,9 @@
         "jobName": "Build Docker/Helm e2e materials / Package Docker e2e image bundle (linux/arm64)",
         "fullName": "Build Docker/Helm e2e materials / Package Docker e2e image bundle (linux/arm64)",
         "status": "passed",
-        "duration": "0m 27s",
+        "duration": "0m 29s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -35052,17 +35310,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141628642777",
+            "duration": "0m 29s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141225239869",
+        "runId": "46351133126",
+        "jobId": "141628642777",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -35073,9 +35331,9 @@
         "jobName": "Helm Trustee e2e (IBM SEL) (cc-trustee-helm-e2e-tests)",
         "fullName": "Helm Trustee e2e (IBM SEL) (cc-trustee-helm-e2e-tests)",
         "status": "passed",
-        "duration": "0m 23s",
+        "duration": "0m 24s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -35151,17 +35409,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141624683736",
+            "duration": "0m 24s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141222528647",
+        "runId": "46351133126",
+        "jobId": "141624683736",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -35172,9 +35430,9 @@
         "jobName": "Helm Trustee e2e (SNP) / Helm Trustee e2e (snp)",
         "fullName": "Helm Trustee e2e (SNP) / Helm Trustee e2e (snp)",
         "status": "passed",
-        "duration": "3m 18s",
+        "duration": "3m 13s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -35250,17 +35508,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141628864661",
+            "duration": "3m 13s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141225398524",
+        "runId": "46351133126",
+        "jobId": "141628864661",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -35271,9 +35529,9 @@
         "jobName": "Helm Trustee e2e (TDX) / Helm Trustee e2e (tdx)",
         "fullName": "Helm Trustee e2e (TDX) / Helm Trustee e2e (tdx)",
         "status": "passed",
-        "duration": "4m 9s",
+        "duration": "4m 30s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -35349,17 +35607,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141628864574",
+            "duration": "4m 30s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141225398530",
+        "runId": "46351133126",
+        "jobId": "141628864574",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -35370,9 +35628,9 @@
         "jobName": "Helm Trustee e2e (sample-tee on amd64) / Helm Trustee e2e (sample)",
         "fullName": "Helm Trustee e2e (sample-tee on amd64) / Helm Trustee e2e (sample)",
         "status": "passed",
-        "duration": "3m 13s",
+        "duration": "3m 31s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -35448,17 +35706,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46351133126",
+            "jobId": "141628864792",
+            "duration": "3m 31s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46223274345",
-        "jobId": "141225398577",
+        "runId": "46351133126",
+        "jobId": "141628864792",
         "sourceRepo": "confidential-containers/trustee",
         "maintainers": [],
         "error": null
@@ -35478,9 +35736,9 @@
         "jobName": "e2e / E2E tests on libvirt for the amd64 architecture / Libvirt e2e tests: (ubuntu-26.04, containerd) on mkosi",
         "fullName": "e2e / E2E tests on libvirt for the amd64 architecture / Libvirt e2e tests: (ubuntu-26.04, containerd) on mkosi",
         "status": "passed",
-        "duration": "31m 20s",
+        "duration": "33m 22s",
         "lastFailure": "Never",
-        "lastSuccess": "21h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -35556,17 +35814,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141633345832",
+            "duration": "33m 22s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141228629000",
+        "runId": "46352971024",
+        "jobId": "141633345832",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -35577,9 +35835,9 @@
         "jobName": "e2e / E2E tests on libvirt for the s390x architecture / Libvirt e2e tests: (s390x-large, containerd) on mkosi",
         "fullName": "e2e / E2E tests on libvirt for the s390x architecture / Libvirt e2e tests: (s390x-large, containerd) on mkosi",
         "status": "passed",
-        "duration": "29m 30s",
+        "duration": "30m 23s",
         "lastFailure": "11/22/2026",
-        "lastSuccess": "21h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -35655,17 +35913,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141632830210",
+            "duration": "30m 23s",
             "failureStep": null
           }
         ],
         "failureCount": 1,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141228633583",
+        "runId": "46352971024",
+        "jobId": "141632830210",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -35676,9 +35934,9 @@
         "jobName": "e2e / alibabacloud (containerd) / Alibaba Cloud e2e tests: (onprem, containerd)",
         "fullName": "e2e / alibabacloud (containerd) / Alibaba Cloud e2e tests: (onprem, containerd)",
         "status": "passed",
-        "duration": "32m 24s",
+        "duration": "35m 0s",
         "lastFailure": "Never",
-        "lastSuccess": "21h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -35754,17 +36012,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141633374074",
+            "duration": "35m 0s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141228648686",
+        "runId": "46352971024",
+        "jobId": "141633374074",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -35777,7 +36035,7 @@
         "status": "passed",
         "duration": "0m 3s",
         "lastFailure": "Never",
-        "lastSuccess": "21h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -35853,17 +36111,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141633345985",
+            "duration": "0m 3s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141228628983",
+        "runId": "46352971024",
+        "jobId": "141633345985",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -35874,9 +36132,9 @@
         "jobName": "e2e / aws (crio) / AWS e2e tests: (onprem, crio)",
         "fullName": "e2e / aws (crio) / AWS e2e tests: (onprem, crio)",
         "status": "passed",
-        "duration": "32m 19s",
+        "duration": "32m 0s",
         "lastFailure": "11/22/2026",
-        "lastSuccess": "21h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -35952,17 +36210,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141633370332",
+            "duration": "32m 0s",
             "failureStep": null
           }
         ],
         "failureCount": 1,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141228643568",
+        "runId": "46352971024",
+        "jobId": "141633370332",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -35973,9 +36231,9 @@
         "jobName": "e2e / aws (crio) / Check AWS credentials",
         "fullName": "e2e / aws (crio) / Check AWS credentials",
         "status": "passed",
-        "duration": "0m 2s",
+        "duration": "0m 3s",
         "lastFailure": "Never",
-        "lastSuccess": "21h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -36051,17 +36309,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141633345922",
+            "duration": "0m 3s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141228629004",
+        "runId": "46352971024",
+        "jobId": "141633345922",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -36072,8 +36330,8 @@
         "jobName": "e2e / azure / Azure e2e tests",
         "fullName": "e2e / azure / Azure e2e tests",
         "status": "failed",
-        "duration": "36m 40s",
-        "lastFailure": "21h ago",
+        "duration": "35m 2s",
+        "lastFailure": "8h ago",
         "lastSuccess": "Never",
         "weatherHistory": [
           {
@@ -36150,17 +36408,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
-            "failureStep": null
+            "status": "failed",
+            "runId": "46352971024",
+            "jobId": "141633746712",
+            "duration": "35m 2s",
+            "failureStep": "Run tests"
           }
         ],
-        "failureCount": 9,
+        "failureCount": 10,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141228410777",
+        "runId": "46352971024",
+        "jobId": "141633746712",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": {
@@ -36174,9 +36432,9 @@
         "jobName": "e2e / byom / BYOM e2e tests",
         "fullName": "e2e / byom / BYOM e2e tests",
         "status": "passed",
-        "duration": "20m 40s",
-        "lastFailure": "Yesterday",
-        "lastSuccess": "22h ago",
+        "duration": "21m 24s",
+        "lastFailure": "2 days ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -36252,17 +36510,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141632255203",
+            "duration": "21m 24s",
             "failureStep": null
           }
         ],
         "failureCount": 1,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141227304167",
+        "runId": "46352971024",
+        "jobId": "141632255203",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -36273,9 +36531,9 @@
         "jobName": "e2e / caa_image_amd64 / build and push (dev, linux/amd64)",
         "fullName": "e2e / caa_image_amd64 / build and push (dev, linux/amd64)",
         "status": "passed",
-        "duration": "4m 6s",
+        "duration": "5m 21s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -36351,17 +36609,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141630452641",
+            "duration": "5m 21s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141226211963",
+        "runId": "46352971024",
+        "jobId": "141630452641",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -36372,9 +36630,9 @@
         "jobName": "e2e / caa_image_amd64 / build and push (release, linux/amd64)",
         "fullName": "e2e / caa_image_amd64 / build and push (release, linux/amd64)",
         "status": "passed",
-        "duration": "4m 18s",
+        "duration": "3m 20s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -36450,17 +36708,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141630452531",
+            "duration": "3m 20s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141226211999",
+        "runId": "46352971024",
+        "jobId": "141630452531",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -36471,9 +36729,9 @@
         "jobName": "e2e / caa_image_s390x / build and push (dev, linux/s390x)",
         "fullName": "e2e / caa_image_s390x / build and push (dev, linux/s390x)",
         "status": "passed",
-        "duration": "6m 7s",
+        "duration": "6m 20s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -36549,17 +36807,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141630452306",
+            "duration": "6m 20s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141226211851",
+        "runId": "46352971024",
+        "jobId": "141630452306",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -36570,9 +36828,9 @@
         "jobName": "e2e / caa_image_s390x / build and push (release, linux/s390x)",
         "fullName": "e2e / caa_image_s390x / build and push (release, linux/s390x)",
         "status": "passed",
-        "duration": "4m 53s",
+        "duration": "4m 56s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -36648,17 +36906,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141630452517",
+            "duration": "4m 56s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141226211703",
+        "runId": "46352971024",
+        "jobId": "141630452517",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -36669,9 +36927,9 @@
         "jobName": "e2e / peerpod_ctrl_image_amd64 / build and push peerpod-ctrl (linux/amd64)",
         "fullName": "e2e / peerpod_ctrl_image_amd64 / build and push peerpod-ctrl (linux/amd64)",
         "status": "passed",
-        "duration": "4m 6s",
+        "duration": "4m 30s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -36747,17 +37005,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141630452514",
+            "duration": "4m 30s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141226211900",
+        "runId": "46352971024",
+        "jobId": "141630452514",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -36770,7 +37028,7 @@
         "status": "passed",
         "duration": "5m 6s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -36846,17 +37104,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141630452628",
+            "duration": "5m 6s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141226211925",
+        "runId": "46352971024",
+        "jobId": "141630452628",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -36867,9 +37125,9 @@
         "jobName": "e2e / podvm_mkosi_amd64 / Build mkosi image for amd64",
         "fullName": "e2e / podvm_mkosi_amd64 / Build mkosi image for amd64",
         "status": "passed",
-        "duration": "10m 29s",
+        "duration": "8m 34s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -36945,17 +37203,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141630452729",
+            "duration": "8m 34s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141226211992",
+        "runId": "46352971024",
+        "jobId": "141630452729",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -36966,9 +37224,9 @@
         "jobName": "e2e / podvm_mkosi_azure / Build mkosi image for amd64",
         "fullName": "e2e / podvm_mkosi_azure / Build mkosi image for amd64",
         "status": "passed",
-        "duration": "9m 35s",
+        "duration": "9m 47s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -37044,17 +37302,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141630452634",
+            "duration": "9m 47s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141226211935",
+        "runId": "46352971024",
+        "jobId": "141630452634",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -37065,9 +37323,9 @@
         "jobName": "e2e / podvm_mkosi_s390x / Build mkosi image for s390x",
         "fullName": "e2e / podvm_mkosi_s390x / Build mkosi image for s390x",
         "status": "passed",
-        "duration": "10m 30s",
+        "duration": "7m 4s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -37143,17 +37401,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141630452642",
+            "duration": "7m 4s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141226212052",
+        "runId": "46352971024",
+        "jobId": "141630452642",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -37164,9 +37422,9 @@
         "jobName": "e2e / webhook_image / build and push webhook",
         "fullName": "e2e / webhook_image / build and push webhook",
         "status": "passed",
-        "duration": "4m 49s",
+        "duration": "4m 58s",
         "lastFailure": "Never",
-        "lastSuccess": "22h ago",
+        "lastSuccess": "8h ago",
         "weatherHistory": [
           {
             "date": "2026-11-21T00:00:00.000Z",
@@ -37242,17 +37500,17 @@
           },
           {
             "date": "2026-11-30T00:00:00.000Z",
-            "status": "none",
-            "runId": null,
-            "jobId": null,
-            "duration": null,
+            "status": "passed",
+            "runId": "46352971024",
+            "jobId": "141630452603",
+            "duration": "4m 58s",
             "failureStep": null
           }
         ],
         "failureCount": 0,
         "retried": 0,
-        "runId": "46224444710",
-        "jobId": "141226211876",
+        "runId": "46352971024",
+        "jobId": "141630452603",
         "sourceRepo": "confidential-containers/cloud-api-adaptor",
         "maintainers": [],
         "error": null
@@ -48261,6 +48519,12 @@
     "setup_file failed": {
       "occurrences": [
         {
+          "date": "2026-11-30T00:00:00.000Z",
+          "jobName": "NVIDIA CC GPU + AMD SNP on H100",
+          "jobId": "141554048981",
+          "runId": "46327718945"
+        },
+        {
           "date": "2026-11-23T00:00:00.000Z",
           "jobName": "NVIDIA GPU on A100",
           "jobId": "137413914836",
@@ -48345,13 +48609,14 @@
           "runId": "41366041196"
         }
       ],
-      "totalCount": 14,
+      "totalCount": 15,
       "affectedJobs": [
         {
           "jobName": "NVIDIA CC GPU + AMD SNP on H100",
-          "count": 9,
-          "latestDate": "2026-11-19T00:00:00.000Z",
+          "count": 10,
+          "latestDate": "2026-11-30T00:00:00.000Z",
           "jobIds": [
+            "141554048981",
             "135245063176",
             "134478528587",
             "133016294704",
