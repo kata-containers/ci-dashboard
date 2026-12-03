@@ -45,11 +45,8 @@ jobs:
         run: |
           # Fetch recent nightly workflow runs (last 10 days)
           echo "Fetching nightly workflow runs..."
-          gh api \
-            -H "Accept: application/vnd.github+json" \
-            --paginate \
-            "repos/kata-containers/kata-containers/actions/workflows/ci-nightly.yaml/runs?created=>$(date -d '10 days ago' +%Y-%m-%d)" \
-            --jq '.workflow_runs' | jq -s 'add // []' > nightly-runs.json
+          scripts/fetch-workflow-runs.sh kata-containers/kata-containers ci-nightly.yaml \
+            "?created=>$(date -d '10 days ago' +%Y-%m-%d)" > nightly-runs.json
           
           echo "Found $(jq 'length' nightly-runs.json) nightly runs"
           
@@ -62,12 +59,7 @@ jobs:
             
             # Use filter=all to get jobs from ALL attempts (not just latest)
             # This is critical for tracking flaky tests that fail then pass on retry
-            gh api \
-              -H "Accept: application/vnd.github+json" \
-              --paginate \
-              "repos/kata-containers/kata-containers/actions/runs/$run_id/jobs?per_page=100&filter=all" \
-              --jq '.jobs[]' | \
-              jq -s --arg run_id "$run_id" '[.[] | . + {workflow_run_id: $run_id}]' > run-jobs.json
+            scripts/fetch-run-jobs.sh kata-containers/kata-containers "$run_id" > run-jobs.json
             
             echo "  Found $(jq 'length' run-jobs.json) jobs"
             
@@ -99,13 +91,10 @@ jobs:
             echo "Fetching logs for job $job_id..."
             
             # GitHub logs API returns a 302 redirect to a signed URL
-            # Use curl with -L to follow redirects and get the actual log content
-            curl -sL \
-              -H "Authorization: token $GH_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/kata-containers/kata-containers/actions/jobs/$job_id/logs" \
-              -o "job-logs/$job_id.log" 2>&1
-            
+            # fetch-job-log.sh follows redirects, retries, and never saves
+            # an HTTP error body as log content
+            scripts/fetch-job-log.sh kata-containers/kata-containers "$job_id" "job-logs/$job_id.log"
+
             # Check if we got actual log content (not an error message)
             if [ -f "job-logs/$job_id.log" ]; then
               size=$(wc -c < "job-logs/$job_id.log")
@@ -140,11 +129,8 @@ jobs:
         run: |
           # Fetch s390x nightly workflow runs (last 10 days)
           echo "Fetching s390x nightly workflow runs..."
-          gh api \
-            -H "Accept: application/vnd.github+json" \
-            --paginate \
-            "repos/kata-containers/kata-containers/actions/workflows/ci-nightly-s390x.yaml/runs?created=>$(date -d '10 days ago' +%Y-%m-%d)" \
-            --jq '.workflow_runs' | jq -s 'add // []' > s390x-runs.json
+          scripts/fetch-workflow-runs.sh kata-containers/kata-containers ci-nightly-s390x.yaml \
+            "?created=>$(date -d '10 days ago' +%Y-%m-%d)" > s390x-runs.json
           
           echo "Found $(jq 'length' s390x-runs.json) s390x nightly runs"
           
@@ -155,12 +141,8 @@ jobs:
             echo "Fetching jobs for s390x run $run_id..."
             
             # Use filter=all to get jobs from ALL attempts
-            gh api \
-              -H "Accept: application/vnd.github+json" \
-              --paginate \
-              "repos/kata-containers/kata-containers/actions/runs/$run_id/jobs?per_page=100&filter=all" \
-              --jq '.jobs[]' | \
-              jq -s --arg run_id "$run_id" '[.[] | . + {workflow_run_id: $run_id, source_workflow: "ci-nightly-s390x"}]' > run-jobs.json
+            scripts/fetch-run-jobs.sh kata-containers/kata-containers "$run_id" \
+              '{"source_workflow": "ci-nightly-s390x"}' > run-jobs.json
             
             echo "  Found $(jq 'length' run-jobs.json) jobs"
             
@@ -195,11 +177,8 @@ jobs:
           echo "Fetching CoCo Charts E2E workflow runs (scheduled only)..."
           
           # Fetch recent scheduled workflow runs from confidential-containers/charts
-          gh api \
-            -H "Accept: application/vnd.github+json" \
-            --paginate \
-            "repos/confidential-containers/charts/actions/workflows/e2e-tests.yaml/runs?event=schedule&created=>$(date -d '10 days ago' +%Y-%m-%d)" \
-            --jq '.workflow_runs' | jq -s 'add // []' > coco-charts-runs.json
+          scripts/fetch-workflow-runs.sh confidential-containers/charts e2e-tests.yaml \
+            "?event=schedule&created=>$(date -d '10 days ago' +%Y-%m-%d)" > coco-charts-runs.json
           
           echo "Found $(jq 'length' coco-charts-runs.json) CoCo Charts scheduled runs"
           
@@ -210,12 +189,8 @@ jobs:
             echo "Fetching jobs for CoCo Charts run $run_id..."
             
             # Use filter=all to get jobs from ALL attempts
-            gh api \
-              -H "Accept: application/vnd.github+json" \
-              --paginate \
-              "repos/confidential-containers/charts/actions/runs/$run_id/jobs?per_page=100&filter=all" \
-              --jq '.jobs[]' | \
-              jq -s --arg run_id "$run_id" '[.[] | . + {workflow_run_id: $run_id, source_repo: "confidential-containers/charts"}]' > run-jobs.json
+            scripts/fetch-run-jobs.sh confidential-containers/charts "$run_id" \
+              '{"source_repo": "confidential-containers/charts"}' > run-jobs.json
             
             echo "  Found $(jq 'length' run-jobs.json) jobs"
             
@@ -233,12 +208,8 @@ jobs:
           for job_id in $(jq -r '.[] | select(.conclusion == "failure") | .id' coco-charts-jobs.json); do
             echo "Fetching logs for CoCo Charts job $job_id..."
             
-            curl -sL \
-              -H "Authorization: token $GH_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/confidential-containers/charts/actions/jobs/$job_id/logs" \
-              -o "coco-charts-logs/$job_id.log" 2>&1
-            
+            scripts/fetch-job-log.sh confidential-containers/charts "$job_id" "coco-charts-logs/$job_id.log"
+
             if [ -f "coco-charts-logs/$job_id.log" ]; then
               size=$(wc -c < "coco-charts-logs/$job_id.log")
               echo "  Log file size: $size bytes"
@@ -258,11 +229,8 @@ jobs:
           echo "Fetching Cloud API Adaptor daily E2E workflow runs (scheduled only)..."
           
           # Fetch recent scheduled workflow runs from confidential-containers/cloud-api-adaptor
-          gh api \
-            -H "Accept: application/vnd.github+json" \
-            --paginate \
-            "repos/confidential-containers/cloud-api-adaptor/actions/workflows/daily-e2e-tests.yaml/runs?event=schedule&created=>$(date -d '10 days ago' +%Y-%m-%d)" \
-            --jq '.workflow_runs' | jq -s 'add // []' > coco-caa-runs.json
+          scripts/fetch-workflow-runs.sh confidential-containers/cloud-api-adaptor daily-e2e-tests.yaml \
+            "?event=schedule&created=>$(date -d '10 days ago' +%Y-%m-%d)" > coco-caa-runs.json
           
           echo "Found $(jq 'length' coco-caa-runs.json) CAA scheduled runs"
           
@@ -273,12 +241,8 @@ jobs:
             echo "Fetching jobs for CAA run $run_id..."
             
             # Use filter=all to get jobs from ALL attempts
-            gh api \
-              -H "Accept: application/vnd.github+json" \
-              --paginate \
-              "repos/confidential-containers/cloud-api-adaptor/actions/runs/$run_id/jobs?per_page=100&filter=all" \
-              --jq '.jobs[]' | \
-              jq -s --arg run_id "$run_id" '[.[] | . + {workflow_run_id: $run_id, source_repo: "confidential-containers/cloud-api-adaptor"}]' > run-jobs.json
+            scripts/fetch-run-jobs.sh confidential-containers/cloud-api-adaptor "$run_id" \
+              '{"source_repo": "confidential-containers/cloud-api-adaptor"}' > run-jobs.json
             
             echo "  Found $(jq 'length' run-jobs.json) jobs"
             
@@ -296,12 +260,8 @@ jobs:
           for job_id in $(jq -r '.[] | select(.conclusion == "failure") | .id' coco-caa-jobs.json); do
             echo "Fetching logs for CAA job $job_id..."
             
-            curl -sL \
-              -H "Authorization: token $GH_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/confidential-containers/cloud-api-adaptor/actions/jobs/$job_id/logs" \
-              -o "coco-caa-logs/$job_id.log" 2>&1
-            
+            scripts/fetch-job-log.sh confidential-containers/cloud-api-adaptor "$job_id" "coco-caa-logs/$job_id.log"
+
             if [ -f "coco-caa-logs/$job_id.log" ]; then
               size=$(wc -c < "coco-caa-logs/$job_id.log")
               echo "  Log file size: $size bytes"
@@ -321,11 +281,8 @@ jobs:
           echo "Fetching Trustee Helm nightly E2E workflow runs (scheduled only)..."
 
           # Fetch recent scheduled workflow runs from confidential-containers/trustee
-          gh api \
-            -H "Accept: application/vnd.github+json" \
-            --paginate \
-            "repos/confidential-containers/trustee/actions/workflows/test-e2e-helm-nightly.yml/runs?event=schedule&created=>$(date -d '10 days ago' +%Y-%m-%d)" \
-            --jq '.workflow_runs' | jq -s 'add // []' > coco-trustee-runs.json
+          scripts/fetch-workflow-runs.sh confidential-containers/trustee test-e2e-helm-nightly.yml \
+            "?event=schedule&created=>$(date -d '10 days ago' +%Y-%m-%d)" > coco-trustee-runs.json
 
           echo "Found $(jq 'length' coco-trustee-runs.json) Trustee scheduled runs"
 
@@ -336,12 +293,8 @@ jobs:
             echo "Fetching jobs for Trustee run $run_id..."
 
             # Use filter=all to get jobs from ALL attempts
-            gh api \
-              -H "Accept: application/vnd.github+json" \
-              --paginate \
-              "repos/confidential-containers/trustee/actions/runs/$run_id/jobs?per_page=100&filter=all" \
-              --jq '.jobs[]' | \
-              jq -s --arg run_id "$run_id" '[.[] | . + {workflow_run_id: $run_id, source_repo: "confidential-containers/trustee"}]' > run-jobs.json
+            scripts/fetch-run-jobs.sh confidential-containers/trustee "$run_id" \
+              '{"source_repo": "confidential-containers/trustee"}' > run-jobs.json
 
             echo "  Found $(jq 'length' run-jobs.json) jobs"
 
@@ -359,11 +312,7 @@ jobs:
           for job_id in $(jq -r '.[] | select(.conclusion == "failure") | .id' coco-trustee-jobs.json); do
             echo "Fetching logs for Trustee job $job_id..."
 
-            curl -sL \
-              -H "Authorization: token $GH_TOKEN" \
-              -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/confidential-containers/trustee/actions/jobs/$job_id/logs" \
-              -o "coco-trustee-logs/$job_id.log" 2>&1
+            scripts/fetch-job-log.sh confidential-containers/trustee "$job_id" "coco-trustee-logs/$job_id.log"
 
             if [ -f "coco-trustee-logs/$job_id.log" ]; then
               size=$(wc -c < "coco-trustee-logs/$job_id.log")

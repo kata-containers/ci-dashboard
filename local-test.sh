@@ -50,60 +50,45 @@ fetch_nightly_data() {
             cd /app
             
             echo "Fetching nightly workflow runs (last 10 days)..."
-            gh api \
-                -H "Accept: application/vnd.github+json" \
-                --paginate \
-                "repos/kata-containers/kata-containers/actions/workflows/ci-nightly.yaml/runs?created=>$(date -d "10 days ago" +%Y-%m-%d)" \
-                --jq ".workflow_runs" | jq -s "add // []" > nightly-runs.json
-            
+            scripts/fetch-workflow-runs.sh kata-containers/kata-containers ci-nightly.yaml \
+                "?created=>$(date -d "10 days ago" +%Y-%m-%d)" > nightly-runs.json
+
             echo "Found $(jq "length" nightly-runs.json) nightly runs"
-            
+
             # Fetch jobs for each run
             echo "[]" > all-jobs.json
-            
+
             for run_id in $(jq -r ".[0:15] | .[].id" nightly-runs.json); do
                 echo "Fetching jobs for run $run_id..."
-                
-                # Fetch ALL jobs (no filter - we want everything for the dashboard)
-                gh api \
-                    -H "Accept: application/vnd.github+json" \
-                    --paginate \
-                    "repos/kata-containers/kata-containers/actions/runs/$run_id/jobs?per_page=100&filter=all" \
-                    --jq ".jobs[]" | \
-                    jq -s --arg run_id "$run_id" "[.[] | . + {workflow_run_id: \$run_id}]" > run-jobs.json
-                
+
+                # Use filter=all to get jobs from ALL attempts
+                scripts/fetch-run-jobs.sh kata-containers/kata-containers "$run_id" > run-jobs.json
+
                 echo "  Found $(jq "length" run-jobs.json) jobs"
-                
+
                 jq -s "add" all-jobs.json run-jobs.json > temp-jobs.json
                 mv temp-jobs.json all-jobs.json
             done
-            
+
             # Fetch s390x nightly workflow runs
             echo ""
             echo "Fetching s390x nightly workflow runs..."
-            gh api \
-                -H "Accept: application/vnd.github+json" \
-                --paginate \
-                "repos/kata-containers/kata-containers/actions/workflows/ci-nightly-s390x.yaml/runs?created=>$(date -d "10 days ago" +%Y-%m-%d)" \
-                --jq ".workflow_runs" | jq -s "add // []" > s390x-runs.json
-            
+            scripts/fetch-workflow-runs.sh kata-containers/kata-containers ci-nightly-s390x.yaml \
+                "?created=>$(date -d "10 days ago" +%Y-%m-%d)" > s390x-runs.json
+
             echo "Found $(jq "length" s390x-runs.json) s390x nightly runs"
-            
+
             # Fetch jobs for each s390x run
             echo "[]" > s390x-jobs.json
-            
+
             for run_id in $(jq -r ".[0:15] | .[].id" s390x-runs.json); do
                 echo "Fetching jobs for s390x run $run_id..."
-                
-                gh api \
-                    -H "Accept: application/vnd.github+json" \
-                    --paginate \
-                    "repos/kata-containers/kata-containers/actions/runs/$run_id/jobs?per_page=100&filter=all" \
-                    --jq ".jobs[]" | \
-                    jq -s --arg run_id "$run_id" "[.[] | . + {workflow_run_id: \$run_id, source_workflow: \"ci-nightly-s390x\"}]" > run-jobs.json
-                
+
+                scripts/fetch-run-jobs.sh kata-containers/kata-containers "$run_id" \
+                    "{\"source_workflow\": \"ci-nightly-s390x\"}" > run-jobs.json
+
                 echo "  Found $(jq "length" run-jobs.json) jobs"
-                
+
                 jq -s "add" s390x-jobs.json run-jobs.json > temp-jobs.json
                 mv temp-jobs.json s390x-jobs.json
             done
@@ -130,65 +115,51 @@ fetch_nightly_data() {
             # Fetch CoCo Charts E2E test data (scheduled runs only)
             echo ""
             echo "Fetching CoCo Charts E2E test data (scheduled runs)..."
-            gh api \
-                -H "Accept: application/vnd.github+json" \
-                --paginate \
-                "repos/confidential-containers/charts/actions/workflows/e2e-tests.yaml/runs?event=schedule&created=>$(date -d "10 days ago" +%Y-%m-%d)" \
-                --jq ".workflow_runs" | jq -s "add // []" > coco-charts-runs.json
-            
+            scripts/fetch-workflow-runs.sh confidential-containers/charts e2e-tests.yaml \
+                "?event=schedule&created=>$(date -d "10 days ago" +%Y-%m-%d)" > coco-charts-runs.json
+
             echo "Found $(jq "length" coco-charts-runs.json) CoCo Charts scheduled runs"
-            
+
             # Fetch jobs for each CoCo Charts run
             echo "[]" > coco-charts-jobs.json
-            
+
             for run_id in $(jq -r ".[0:15] | .[].id" coco-charts-runs.json); do
                 echo "Fetching jobs for CoCo Charts run $run_id..."
-                
-                gh api \
-                    -H "Accept: application/vnd.github+json" \
-                    --paginate \
-                    "repos/confidential-containers/charts/actions/runs/$run_id/jobs?per_page=100&filter=all" \
-                    --jq ".jobs[]" | \
-                    jq -s --arg run_id "$run_id" "[.[] | . + {workflow_run_id: \$run_id, source_repo: \"confidential-containers/charts\"}]" > run-jobs.json
-                
+
+                scripts/fetch-run-jobs.sh confidential-containers/charts "$run_id" \
+                    "{\"source_repo\": \"confidential-containers/charts\"}" > run-jobs.json
+
                 echo "  Found $(jq "length" run-jobs.json) jobs"
-                
+
                 jq -s "add" coco-charts-jobs.json run-jobs.json > temp-jobs.json
                 mv temp-jobs.json coco-charts-jobs.json
             done
-            
+
             echo "Total CoCo Charts jobs: $(jq "length" coco-charts-jobs.json)"
-            
+
             # Fetch CoCo Cloud API Adaptor E2E test data (scheduled runs only)
             echo ""
             echo "Fetching Cloud API Adaptor daily E2E test data (scheduled runs)..."
-            gh api \
-                -H "Accept: application/vnd.github+json" \
-                --paginate \
-                "repos/confidential-containers/cloud-api-adaptor/actions/workflows/daily-e2e-tests.yaml/runs?event=schedule&created=>$(date -d "10 days ago" +%Y-%m-%d)" \
-                --jq ".workflow_runs" | jq -s "add // []" > coco-caa-runs.json
-            
+            scripts/fetch-workflow-runs.sh confidential-containers/cloud-api-adaptor daily-e2e-tests.yaml \
+                "?event=schedule&created=>$(date -d "10 days ago" +%Y-%m-%d)" > coco-caa-runs.json
+
             echo "Found $(jq "length" coco-caa-runs.json) CAA scheduled runs"
-            
+
             # Fetch jobs for each CAA run
             echo "[]" > coco-caa-jobs.json
-            
+
             for run_id in $(jq -r ".[0:15] | .[].id" coco-caa-runs.json); do
                 echo "Fetching jobs for CAA run $run_id..."
-                
-                gh api \
-                    -H "Accept: application/vnd.github+json" \
-                    --paginate \
-                    "repos/confidential-containers/cloud-api-adaptor/actions/runs/$run_id/jobs?per_page=100&filter=all" \
-                    --jq ".jobs[]" | \
-                    jq -s --arg run_id "$run_id" "[.[] | . + {workflow_run_id: \$run_id, source_repo: \"confidential-containers/cloud-api-adaptor\"}]" > run-jobs.json
-                
+
+                scripts/fetch-run-jobs.sh confidential-containers/cloud-api-adaptor "$run_id" \
+                    "{\"source_repo\": \"confidential-containers/cloud-api-adaptor\"}" > run-jobs.json
+
                 echo "  Found $(jq "length" run-jobs.json) jobs"
-                
+
                 jq -s "add" coco-caa-jobs.json run-jobs.json > temp-jobs.json
                 mv temp-jobs.json coco-caa-jobs.json
             done
-            
+
             echo "Total CAA jobs: $(jq "length" coco-caa-jobs.json)"
             
             # Fetch logs for ALL failed jobs
@@ -200,15 +171,15 @@ fetch_nightly_data() {
             
             for job_id in $(jq -r ".jobs[] | select(.conclusion == \"failure\") | .id" raw-runs.json); do
                 echo "Fetching log for job $job_id..."
-                curl -sL \
-                    -H "Authorization: token $GH_TOKEN" \
-                    -H "Accept: application/vnd.github+json" \
-                    "https://api.github.com/repos/kata-containers/kata-containers/actions/jobs/$job_id/logs" \
-                    -o "job-logs/$job_id.log"
-                
-                size=$(wc -c < "job-logs/$job_id.log")
-                not_ok=$(grep -c "not ok" "job-logs/$job_id.log" 2>/dev/null || echo 0)
-                echo "  Log: $size bytes, $not_ok \"not ok\" lines"
+                scripts/fetch-job-log.sh kata-containers/kata-containers "$job_id" "job-logs/$job_id.log"
+
+                if [ -f "job-logs/$job_id.log" ]; then
+                    size=$(wc -c < "job-logs/$job_id.log")
+                    not_ok=$(grep -c "not ok" "job-logs/$job_id.log" 2>/dev/null || echo 0)
+                    echo "  Log: $size bytes, $not_ok \"not ok\" lines"
+                else
+                    echo "  Log unavailable for job $job_id"
+                fi
             done
             
             echo ""
