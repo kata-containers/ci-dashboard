@@ -1,19 +1,19 @@
 {
-  "lastRefresh": "2026-12-17T03:55:47.920Z",
+  "lastRefresh": "2026-12-17T10:45:56.358Z",
   "periodDays": 14,
-  "totalFailures": 23,
+  "totalFailures": 26,
   "totalPRs": 4,
-  "confirmedFlakyCount": 1,
-  "mergedDespiteFailureCount": 0,
+  "confirmedFlakyCount": 3,
+  "mergedDespiteFailureCount": 2,
   "failedTests": [
     {
       "name": "setup_file failed",
       "file": "k8s-nvidia-vllm.bats",
       "totalFailures": 12,
-      "flakyCount": 0,
-      "mergedCount": 0,
-      "isConfirmedFlaky": false,
-      "mergedDespiteFailure": false,
+      "flakyCount": 2,
+      "mergedCount": 5,
+      "isConfirmedFlaky": true,
+      "mergedDespiteFailure": true,
       "uniquePRs": 4,
       "uniqueDates": [
         "2026-12-16",
@@ -32,13 +32,13 @@
           "displayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
           "count": 5,
           "flakyCount": 0,
-          "mergedCount": 0
+          "mergedCount": 5
         },
         {
           "name": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-runtime-rs-tests-on-amd64",
           "displayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-runtime-rs-tests-on-amd64",
           "count": 2,
-          "flakyCount": 0,
+          "flakyCount": 2,
           "mergedCount": 0
         }
       ],
@@ -89,7 +89,7 @@
           "runId": "49669327133",
           "runAttempt": 1,
           "isFlaky": false,
-          "prMerged": false
+          "prMerged": true
         },
         {
           "date": "2026-12-15",
@@ -101,7 +101,7 @@
           "runId": "49669327133",
           "runAttempt": 1,
           "isFlaky": false,
-          "prMerged": false
+          "prMerged": true
         },
         {
           "date": "2026-12-15",
@@ -113,7 +113,7 @@
           "runId": "49620579998",
           "runAttempt": 1,
           "isFlaky": false,
-          "prMerged": false
+          "prMerged": true
         },
         {
           "date": "2026-12-15",
@@ -125,7 +125,7 @@
           "runId": "49620579998",
           "runAttempt": 1,
           "isFlaky": false,
-          "prMerged": false
+          "prMerged": true
         },
         {
           "date": "2026-12-15",
@@ -137,6 +137,18 @@
           "runId": "49620579998",
           "runAttempt": 1,
           "isFlaky": false,
+          "prMerged": true
+        },
+        {
+          "date": "2026-12-15",
+          "prNumber": "14697",
+          "prTitle": "runtime-rs: Refactor the sandbox startup path into clearly defined stages",
+          "jobName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-runtime-rs-tests-on-amd64",
+          "jobDisplayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-runtime-rs-tests-on-amd64",
+          "jobId": "152533989515",
+          "runId": "49534286364",
+          "runAttempt": 1,
+          "isFlaky": true,
           "prMerged": false
         },
         {
@@ -148,19 +160,7 @@
           "jobId": "152533989515",
           "runId": "49534286364",
           "runAttempt": 1,
-          "isFlaky": false,
-          "prMerged": false
-        },
-        {
-          "date": "2026-12-15",
-          "prNumber": "14697",
-          "prTitle": "runtime-rs: Refactor the sandbox startup path into clearly defined stages",
-          "jobName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-runtime-rs-tests-on-amd64",
-          "jobDisplayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-runtime-rs-tests-on-amd64",
-          "jobId": "152533989515",
-          "runId": "49534286364",
-          "runAttempt": 1,
-          "isFlaky": false,
+          "isFlaky": true,
           "prMerged": false
         },
         {
@@ -258,6 +258,66 @@
           "runId": "49545748726",
           "runAttempt": 1,
           "isFlaky": false,
+          "prMerged": false
+        }
+      ]
+    },
+    {
+      "name": "NUMA: GPU passthrough with VFIO has correct NUMA placement",
+      "file": "k8s-nvidia-numa.bats",
+      "totalFailures": 3,
+      "flakyCount": 3,
+      "mergedCount": 0,
+      "isConfirmedFlaky": true,
+      "mergedDespiteFailure": false,
+      "uniquePRs": 1,
+      "uniqueDates": [
+        "2026-12-17"
+      ],
+      "affectedJobs": [
+        {
+          "name": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
+          "displayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
+          "count": 3,
+          "flakyCount": 3,
+          "mergedCount": 0
+        }
+      ],
+      "recentOccurrences": [
+        {
+          "date": "2026-12-17",
+          "prNumber": "14697",
+          "prTitle": "runtime-rs: Refactor the sandbox startup path into clearly defined stages",
+          "jobName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
+          "jobDisplayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
+          "jobId": "154008920201",
+          "runId": "49961380178",
+          "runAttempt": 1,
+          "isFlaky": true,
+          "prMerged": false
+        },
+        {
+          "date": "2026-12-17",
+          "prNumber": "14697",
+          "prTitle": "runtime-rs: Refactor the sandbox startup path into clearly defined stages",
+          "jobName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
+          "jobDisplayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
+          "jobId": "154008920201",
+          "runId": "49961380178",
+          "runAttempt": 1,
+          "isFlaky": true,
+          "prMerged": false
+        },
+        {
+          "date": "2026-12-17",
+          "prNumber": "14697",
+          "prTitle": "runtime-rs: Refactor the sandbox startup path into clearly defined stages",
+          "jobName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
+          "jobDisplayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
+          "jobId": "154008920201",
+          "runId": "49961380178",
+          "runAttempt": 1,
+          "isFlaky": true,
           "prMerged": false
         }
       ]
@@ -375,9 +435,9 @@
       "file": "k8s-nvidia-numa.bats",
       "totalFailures": 2,
       "flakyCount": 0,
-      "mergedCount": 0,
+      "mergedCount": 2,
       "isConfirmedFlaky": false,
-      "mergedDespiteFailure": false,
+      "mergedDespiteFailure": true,
       "uniquePRs": 1,
       "uniqueDates": [
         "2026-12-15"
@@ -388,7 +448,7 @@
           "displayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
           "count": 2,
           "flakyCount": 0,
-          "mergedCount": 0
+          "mergedCount": 2
         }
       ],
       "recentOccurrences": [
@@ -402,7 +462,7 @@
           "runId": "49669327133",
           "runAttempt": 1,
           "isFlaky": false,
-          "prMerged": false
+          "prMerged": true
         },
         {
           "date": "2026-12-15",
@@ -414,21 +474,21 @@
           "runId": "49669327133",
           "runAttempt": 1,
           "isFlaky": false,
-          "prMerged": false
+          "prMerged": true
         }
       ]
     }
   ],
   "summary": {
-    "totalFailedTests": 5,
-    "confirmedFlaky": 1,
-    "mergedDespiteFailure": 0,
+    "totalFailedTests": 6,
+    "confirmedFlaky": 3,
+    "mergedDespiteFailure": 2,
     "mostAffectedJob": {
       "name": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
       "displayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
-      "count": 10,
-      "flakyCount": 0,
-      "mergedCount": 0
+      "count": 13,
+      "flakyCount": 3,
+      "mergedCount": 7
     },
     "trend": [
       {
@@ -485,16 +545,16 @@
       },
       {
         "date": "2026-12-17",
-        "failures": 2
+        "failures": 5
       }
     ],
     "jobBreakdown": [
       {
         "name": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
         "displayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-tests-on-amd64",
-        "count": 10,
-        "flakyCount": 0,
-        "mergedCount": 0
+        "count": 13,
+        "flakyCount": 3,
+        "mergedCount": 7
       },
       {
         "name": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-tests-on-amd64",
@@ -514,7 +574,7 @@
         "name": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-runtime-rs-tests-on-amd64",
         "displayName": "kata-containers-ci-on-push / run-k8s-tests-on-nvidia-gpu / run-nvidia-gpu-snp-runtime-rs-tests-on-amd64",
         "count": 2,
-        "flakyCount": 0,
+        "flakyCount": 2,
         "mergedCount": 0
       },
       {
